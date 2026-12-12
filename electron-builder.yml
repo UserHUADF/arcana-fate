@@ -1,0 +1,26 @@
+appId: studio.arcana.fate
+productName: 星宿秘境
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**/*
+asar: true
+npmRebuild: false
+mac:
+  identity: "-"
+  icon: build/icon.icns
+  category: public.app-category.lifestyle
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  artifactName: Arcana-Fate-${version}-${arch}.${ext}
+win:
+  icon: build/icon.ico
+  target: [nsis, portable]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: Arcana-Fate-Setup-${version}-${arch}.${ext}
+portable:
+  artifactName: Arcana-Fate-Portable-${version}-${arch}.${ext}

@@ -1,0 +1,43 @@
+{
+  "name": "arcana-fate",
+  "version": "1.0.0",
+  "description": "星宿秘境 · Arcana & Fate 离线命盘与塔罗手记",
+  "author": "Arcana & Fate",
+  "private": true,
+  "main": "out/main/index.js",
+  "packageManager": "pnpm@12.4.1",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node scripts/smoke.mjs",
+    "build": "electron-vite build",
+    "icons": "node scripts/icons.mjs",
+    "build:mac": "pnpm build && node scripts/prepare-mac.cjs",
+    "build:win": "pnpm build && electron-builder --win --x64",
+    "pack:mac": "pnpm build && node scripts/prepare-mac.cjs --dir"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "autoprefixer": "^10.4.21",
+    "electron": "^41.0.0",
+    "electron-builder": "^26.0.12",
+    "electron-vite": "^5.0.0",
+    "framer-motion": "^12.23.24",
+    "lucide-react": "^0.576.0",
+    "lunar-typescript": "^1.8.6",
+    "playwright-core": "^1.58.0",
+    "postcss": "^8.5.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0",
+    "vitest": "^4.0.0",
+    "zustand": "^5.0.8"
+  }
+}
