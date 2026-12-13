@@ -24,29 +24,37 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          trap 'echo "::error::Release stage failed at line $LINENO ($stage)"' ERR
+          stage=verify-tag
           tag=v1.1.0
           title='星宿秘境 · Arcana & Fate v1.1.0'
           repo="repos/$GH_REPO"
           test "$(gh api "$repo/git/ref/tags/$tag" --jq .object.sha)" = 7fcf37466e72604ebaee1154aad5d2cd35d15450
+          stage=locate-draft
           releases=$(gh api "$repo/releases")
           id=$(jq -r --arg t "$tag" --arg n "$title" '.[] | select(.tag_name==$t or (.draft and .name==$n)) | .id' <<<"$releases")
           if [[ -z "$id" ]]; then
-            gh release create "$tag" --verify-tag --draft --title "$title" --notes-file README.md
-            id=$(gh api "$repo/releases" --jq '.[] | select(.tag_name=="v1.1.0" and .draft) | .id')
+            stage=create-draft
+            id=$(gh api -X POST "$repo/releases" -f tag_name="$tag" -f name="$title" -F draft=true -F body=@README.md --jq .id)
           fi
+          stage=verify-draft
           [[ "$id" =~ ^[0-9]+$ ]]
           release="$repo/releases/$id"
           draft=$(gh api "$release")
-          jq -e '.draft' <<<"$draft"
+          jq -e --arg n "$title" '.draft and .name==$n' <<<"$draft"
           if [[ $(jq -r .tag_name <<<"$draft") != "$tag" ]]; then
+            stage=link-tag
             gh api -X PATCH "$release" -f tag_name="$tag" --silent
           fi
           files=(*.dmg *.exe SHA256SUMS.txt)
           for file in "${files[@]}"; do
             if ! jq -e --arg f "$file" '.assets[] | select(.name==$f)' <<<"$draft" >/dev/null; then
+              stage="upload-$file"
               gh release upload "$tag" "$file"
             fi
           done
+          stage=verify-uploads
           gh api "$release" --jq '.assets[] | [.digest[7:], .name] | join("  ")' | sort > "$RUNNER_TEMP/uploaded"
           sha256sum "${files[@]}" | sort | diff -u - "$RUNNER_TEMP/uploaded"
-          gh release edit "$tag" --draft=false --title "$title" --notes-file README.md
+          stage=publish
+          gh api -X PATCH "$release" -f tag_name="$tag" -f name="$title" -F body=@README.md -F draft=false -f make_latest=true --silent
