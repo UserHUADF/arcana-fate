@@ -1,0 +1,4 @@
+a5837ed4d12cba37b068227e37cbbc8e8af084af759223f2a223d2190aa64938  Arcana-Fate-1.0.0-arm64.dmg
+3820b28ae12a3ea8e6a0a7510b2ab23a37c3d9b3433b574ebb72c1d1305e937f  Arcana-Fate-1.0.0-x64.dmg
+d924511aa08660611596ce4394d0b4477edb5ae074dadae816e199bbe9ff203b  Arcana-Fate-Portable-1.0.0-x64.exe
+9a4db1b567f28299e16a2a3b83df9653584d66f9c65a4baa06cc76c4dfcf3bca  Arcana-Fate-Setup-1.0.0-x64.exe
