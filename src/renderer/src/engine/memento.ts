@@ -21,9 +21,13 @@ function sections(r:Reading):string[][] {
     slot+' · '+c.nameZh+'　'+(reversed?'逆位':'正位'),reversed?c.meaningReversed:c.meaningUpright,c.advice])]
 }
 
+export function readingText(r:Reading) {
+  return [r.kind,...sections(r).map(row=>row.join(' '))].join('\n')
+}
+
 export function promptFor(r:Reading) {
-  const title = r.kind==='八字排盘' ? '' : r.title
-  return [r.kind,title,...sections(r).map(row=>row.join(' '))].join('\n')
+  const question = r.kind==='八字排盘' || (r.kind==='塔罗占卜' && r.title===r.spread) ? '' : r.title.trim()
+  return (question ? '【提问】'+question+'\n' : '')+'【盘面】\n'+readingText(r)
 }
 
 export async function memento(r:Reading) {

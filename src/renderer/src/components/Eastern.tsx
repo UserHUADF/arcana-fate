@@ -5,13 +5,16 @@ import { motion } from 'framer-motion'
 import { almanac, branches, lunarMonths, monthDays, months, pad, type Birth } from '../engine/calendar'
 import { line, toss, type Toss } from '../engine/oracle'
 import { birthRecord, coinRecord, type Reading } from '../engine/record'
-import { showResult } from '../state'
+import { showResult, useApp } from '../state'
 import { Astrolabe, Spark } from './Art'
 
 const range = (n:number, start=0) => Array.from({length:n},(_,i) => i+start)
 const original:Birth = {name:'', year:1995, month:1, day:1, hour:12, minute:0, gender:'男', lunar:false}
 export function BirthForm() {
-  const [b,set] = useState(original)
+  const [b,set] = useState(()=>{
+    const {retry}=useApp.getState()
+    return retry?.kind==='八字排盘' ? retry.birth : original
+  })
   const [precise,setPrecise] = useState(true)
   const change = (patch:Partial<Birth>) => {
     const next = {...b,...patch}
@@ -112,7 +115,7 @@ function Coin({value}:{value:number}) {
   </svg>
 }
 export function CoinRitual() {
-  const [question,Q] = useState('')
+  const [question,Q] = useState(()=>useApp.getState().retry?.title ?? '')
   const [values,V] = useState<Toss[]>([])
   const [mode,M] = useState<'single'|'auto'|null>(null)
   const [coins,C] = useState<Toss>([2,3,2])

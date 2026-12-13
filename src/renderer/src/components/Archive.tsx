@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Bookmark, BookmarkCheck, Download, Search, Sparkles, Star, Trash2, X } from 'lucide-react'
+import { Bookmark, BookmarkCheck, Download, Radar, RefreshCw, Search, Sparkles, Star, Trash2, X } from 'lucide-react'
 import { go, message, notify, prefer, replaceHistory, save, update, useApp } from '../state'
-import { memento, promptFor } from '../engine/memento'
-import type { Reading } from '../engine/record'
+import { memento, promptFor, readingText } from '../engine/memento'
+import { parseAnswer, type Reading } from '../engine/record'
 import { Toggle } from './Tarot'
 import { Spark } from './Art'
 
@@ -22,6 +22,8 @@ export function Actions({record:r}:{record:Reading}) {
   const [text,T]=useState(r.ai || '')
   const [busy,B]=useState(false)
   const [info,I]=useState('')
+  const answer=parseAnswer(text)
+  const retry=answer.retry && !busy && !info
   const stop=useRef<(()=>void)|undefined>(undefined)
   useEffect(()=>()=>stop.current?.(),[])
   async function interpret() {
@@ -51,7 +53,17 @@ export function Actions({record:r}:{record:Reading}) {
         <button className="chip ml-auto" onClick={interpret} title="仅在点击后向配置的接口发送所问事项和盘面信息"><Sparkles size={15}/>{r.kind==='塔罗占卜'?'AI 深度串牌解盘':'AI 深度解盘'}</button>}
     </div>
     {info && <p className="panel">{info}</p>}
-    {(text||busy) && <div className="panel"><h2>AI 解读</h2><p className="whitespace-pre-wrap">{text||'正在连接…'}{busy && ' ▍'}</p></div>}
+    {(text||busy) && <div className="panel">
+      <h2>{retry?'本次无法判断':'AI 解读'}</h2>
+      {answer.conclusion && <p className="mb-2"><b>{answer.conclusion}</b></p>}
+      <p className="whitespace-pre-wrap">{!text || (busy && answer.retry) ? '正在解读…' : answer.body}{busy && ' ▍'}</p>
+      {retry && <div className="flex items-center gap-3 mt-3">
+        <button className="chip" onClick={()=>go(r.kind==='塔罗占卜'?'仪式占卜':r.kind,r)}>
+          <RefreshCw size={14}/>{r.kind==='塔罗占卜'?'重新抽牌':r.kind==='六爻起卦'?'重新起卦':'重新排盘'}
+        </button>
+        <small>{r.kind==='八字排盘'?'核对出生信息后再试。':'返回提问页，补充问题后再试。'}</small>
+      </div>}
+    </div>}
   </>
 }
 export function ArchivePage() {
@@ -60,7 +72,7 @@ export function ArchivePage() {
   const [favorite,F]=useState(false)
   const [remove,R]=useState('')
   const list=history.filter(h=>(!favorite||h.favorite) && (!q.trim() ||
-    (h.title+' '+promptFor(h)+' '+new Date(h.time).toLocaleDateString('zh-CN')).toLowerCase().includes(q.trim().toLowerCase())))
+    (h.title+' '+readingText(h)+' '+new Date(h.time).toLocaleDateString('zh-CN')).toLowerCase().includes(q.trim().toLowerCase())))
   return <div className="scroll">
     <div className="flex gap-4 items-center mb-5">
       <label className="search"><Search size={16}/><input aria-label="搜索档案" value={q} placeholder="搜索称呼、问题、牌名或卦名" onChange={e=>Q(e.target.value)}/></label>
@@ -92,19 +104,31 @@ export function Settings() {
   const {ai,reverse,percent,sound,auto,history}=useApp()
   const [baseURL,U]=useState(ai.baseURL)
   const [model,M]=useState(ai.model)
+  const [models,setModels]=useState<string[]>([])
   const [key,K]=useState('')
   const [status,S]=useState('')
   const [busy,B]=useState(false)
   const [clear,C]=useState(false)
   const [reset,R]=useState(false)
-  async function configure(action:'test'|'save'|'reset') {
+  function manual() {
+    setModels([]);S('');R(false)
+  }
+  async function configure(action:'test'|'save'|'reset'|'detect') {
     const provider={baseURL:baseURL.trim(),model:model.trim()}
-    B(true);S(action==='test'?'正在测试流式连接…':'')
+    B(true);S(action==='test'?'正在测试流式连接…':action==='detect'?'正在探测模型…':'')
     try {
-      if(action==='test') {await window.api.testAI(provider,key.trim()); S('连接成功，已收到流式响应')}
+      if(action==='detect') {
+        R(false)
+        setModels([])
+        const ids=await window.api.listModels(provider.baseURL,key.trim())
+        if(ids.length && !ids.includes(provider.model)) M('')
+        setModels(ids)
+        S(ids.length ? '已找到 '+ids.length+' 个模型，请选择后保存。' : '未找到模型，请手动填写模型 ID。')
+      } else if(action==='test') {await window.api.testAI(provider,key.trim()); S('连接成功，已收到流式响应')}
       else {
         const next=action==='save' ? await window.api.saveAI(provider,key.trim()) : await window.api.clearAI()
         update({ai:next})
+        if(action==='reset') setModels([])
         U(next.baseURL); M(next.model); K('');R(false)
         S(action==='reset'?'接口与密钥已清除':'配置已保存')
       }
@@ -114,14 +138,24 @@ export function Settings() {
   return <div className="padded settings-grid">
     <div className="panel">
       <h2>AI 深度解盘</h2>
-      <p className="muted text-xs">可选的 OpenAI 兼容接口。仅在点击测试或解读时联网。解读会发送问题和盘面，八字不发送称呼。</p>
-      <label>接口地址<input spellCheck={false} value={baseURL} onChange={e=>U(e.target.value)} placeholder="https://api.openai.com/v1"/></label>
-      <label>模型名称<input value={model} onChange={e=>M(e.target.value)} placeholder="填写服务商提供的模型 ID"/></label>
-      <label>API Key<input type="password" autoComplete="off" value={key} onChange={e=>K(e.target.value)} placeholder={ai.hasKey?'已设置，留空保留原密钥':'输入密钥，本机免密服务可留空'}/></label>
+      <p className="muted text-xs">支持 OpenAI 兼容接口。探测时只请求模型列表。仅解读时发送问题与盘面，八字不发送称呼。</p>
+      <label>接口地址<input disabled={busy} spellCheck={false} value={baseURL} onChange={e=>{U(e.target.value);manual()}} placeholder="https://api.openai.com/v1"/></label>
+      <label>API Key<input disabled={busy} type="password" autoComplete="off" value={key} onChange={e=>{K(e.target.value);manual()}} placeholder={ai.hasKey?'已设置，留空保留原密钥':'输入密钥，本机免密服务可留空'}/></label>
       <small className={ai.secure?'':'danger'}>{ai.secure?'密钥由系统加密保管':'系统加密不可用，新密钥仅在本次会话有效'}</small>
+      <div className="flex items-center gap-3 mt-3">
+        <span id="model-label">模型名称</span>
+        {!!models.length && <button className="link text-xs" disabled={busy} onClick={manual}>手动填写</button>}
+      </div>
+      <div className="flex items-end gap-2">
+        {models.length ? <select aria-labelledby="model-label" disabled={busy} value={model} onChange={e=>{M(e.target.value);S('')}}>
+          <option value="" disabled>请选择模型</option>
+          {models.map(id=><option key={id} value={id}>{id}</option>)}
+        </select> : <input aria-labelledby="model-label" disabled={busy} spellCheck={false} value={model} onChange={e=>{M(e.target.value);S('')}} placeholder="填写服务商提供的模型 ID"/>}
+        <button className="secondary shrink-0" disabled={busy||!baseURL.trim()} onClick={()=>configure('detect')}><Radar size={15}/>探测模型</button>
+      </div>
       <div className="flex items-center gap-3 mt-4">
-        <button className="primary" onClick={()=>configure('save')} disabled={busy}>保存配置</button>
-        <button className="secondary" onClick={()=>configure('test')} disabled={busy}>测试连接</button>
+        <button className="primary" onClick={()=>configure('save')} disabled={busy||!model.trim()}>保存配置</button>
+        <button className="secondary" onClick={()=>configure('test')} disabled={busy||!model.trim()}>测试连接</button>
         {(ai.baseURL||ai.hasKey) && <button className="link text-xs ml-auto" onClick={()=>reset?configure('reset'):R(true)} disabled={busy}>{reset?'确认清除':'清除配置'}</button>}
       </div>
       <p role="status" className="gold text-xs mt-3">{status}</p>

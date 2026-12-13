@@ -13,6 +13,24 @@ export type Reading = Result & {
   favorite:boolean
   ai?:string
 }
+
+export function parseAnswer(text:string) {
+  const reply=text.trim().replace(/^\*\*(【(?:无法判断|结论)】)\*\*/,'$1')
+  const content=reply.replace(/^【结论】\s*/,'')
+  const unable=/^(?:【无法判断】|(?:本次|目前|暂时)?(?:无法|难以)判断)[，。：\s]*/
+  if(unable.test(content)) {
+    return {retry:true,conclusion:'',body:content.replace(unable,'') || '请补充关键信息后再试。'}
+  }
+  if(!content || /^(?:(?:两种(?:情况|结果)?|两者|两边)都有可能|可能会[，、\s]*也可能不会|看情况|不好说|很难说)/.test(content)) {
+    return {retry:true,conclusion:'',body:'这次解读没有给出明确方向。请明确所问的对象和时间范围后再试。'}
+  }
+  if(reply.startsWith('【结论】')) {
+    const conclusion=content.split('\n',1)[0]
+    return {retry:false,conclusion,body:content.slice(conclusion.length).trim()}
+  }
+  return {retry:false,conclusion:'',body:reply}
+}
+
 function entry(title:string, result:Result):Reading {
   return { id:crypto.randomUUID(), time:Date.now(), title, favorite:false, ...result }
 }

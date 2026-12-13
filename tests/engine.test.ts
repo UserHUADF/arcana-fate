@@ -4,6 +4,8 @@ import { hexagrams } from '../src/renderer/src/data/iching-hexagrams'
 import { cast, cut, draw, line, shuffle, spreads, type Toss } from '../src/renderer/src/engine/oracle'
 import { chart, almanac, months, type Birth } from '../src/renderer/src/engine/calendar'
 import { fitWindow } from '../src/shared/layout'
+import { coinRecord, tarotRecord, birthRecord, parseAnswer } from '../src/renderer/src/engine/record'
+import { promptFor } from '../src/renderer/src/engine/memento'
 
 describe('离线数据', () => {
   it('78 张牌身份与释义完整', () => {
@@ -52,6 +54,30 @@ for (const spread of spreads) it(spread.name + '洗切与不放回抽牌', () =>
   }
 })
 const birth: Birth = {name:'',gender:'男',lunar:false,year:2000,month:1,day:1,hour:12,minute:0}
+it('区分明确结论、判断依据不足与旧版解读',()=>{
+  expect(parseAnswer('【结论】他本周不会主动联系你。\n未来牌显示停滞。')).toEqual({
+    conclusion:'他本周不会主动联系你。',body:'未来牌显示停滞。',retry:false
+  })
+  expect(parseAnswer('【无法判断】请说明 A 和 B 分别是什么。')).toMatchObject({retry:true,body:'请说明 A 和 B 分别是什么。'})
+  for(const vague of ['【结论】两种情况都有可能。','可能会，也可能不会。','无法判断。请明确所问的时间。','【结论】无法判断，信息不足','**【无法判断】**无法区分两个选项'])
+    expect(parseAnswer(vague).retry).toBe(true)
+  expect(parseAnswer('能。\n不能只看逆位数量。').retry).toBe(false)
+  expect(parseAnswer('先和对方确认时间。').body).toBe('先和对方确认时间。')
+})
+it('AI 只把实际输入的问题标为提问，保留盘面和原问题的语气',()=>{
+  const cards=[{card:deck[0],slot:'核心启示',reversed:false}]
+  for(const q of ['他这周会不会联系我？','我这样做对不对？','这次能通过吗？','如何改善这段关系？']) {
+    const coin=promptFor(coinRecord(q,Array(6).fill([2,2,3])))
+    const tarot=promptFor(tarotRecord(q,'每日指引',cards))
+    expect(coin).toContain('【提问】'+q+'\n【盘面】\n六爻起卦')
+    expect(tarot).toContain('【提问】'+q+'\n【盘面】\n塔罗占卜')
+    expect(coin).toContain('本卦')
+    expect(tarot).toContain(cards[0].card.nameZh)
+  }
+  expect(promptFor(tarotRecord('每日指引','每日指引',cards))).not.toContain('【提问】')
+  const chartPrompt=promptFor(birthRecord({...birth,name:'测试称呼'}))
+  expect(chartPrompt).not.toMatch(/【提问】|测试称呼/)
+})
 it.each([
   [birth,'己卯 丙子 戊午 戊午'],
   [{...birth,lunar:true,year:2024},'甲辰 丙寅 甲辰 庚午'],

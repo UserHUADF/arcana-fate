@@ -56,13 +56,14 @@ main { width:952px; height:624px; position:relative; isolation:isolate; overflow
 [data-theme=paper] .sky { filter:grayscale(1) invert(1) sepia(.7); opacity:.48; mix-blend-mode:multiply }
 .dust i { position:absolute; height:2px; width:2px; background:var(--bright); border-radius:50%; box-shadow:0 0 6px 1px #fcce785c; animation:twinkle 5s infinite alternate }
 @keyframes twinkle { from{opacity:.08} to{opacity:.95;transform:translate(2px,-7px)} }
-.tabs { height:62px; border-bottom:1px solid var(--soft); display:flex; align-items:center; padding:0 40px; gap:36px; background:linear-gradient(180deg,#121c321c,transparent) }
+.tabs { height:50px; border-bottom:1px solid var(--soft); display:flex; align-items:center; padding:0 40px; gap:36px; background:linear-gradient(180deg,#121c321c,transparent) }
 .tabs button { height:100%; position:relative; justify-content:center; gap:9px; padding:0 7px; color:var(--muted); font-size:15px; letter-spacing:1px }
 .tabs button[aria-current=true] { color:var(--bright) }
 .tabs button[aria-current=true]:after { content:""; position:absolute; bottom:-1px; height:2px; width:100%; background:linear-gradient(90deg,transparent,var(--gold) 22%,var(--bright),var(--gold) 78%,transparent) }
 .tabs svg { width:18px }
 .tabs .rule { width:96px }
-section { position:relative; height:562px; overflow:auto }
+section { position:relative; height:548px; overflow:auto }
+footer { height:26px; display:grid; place-items:center; border-top:1px solid var(--soft); background:var(--panel); color:var(--muted); font-size:12px; letter-spacing:.5px }
 ::-webkit-scrollbar { width:5px; height:5px }
 ::-webkit-scrollbar-thumb { background:var(--edge); border-radius:5px }
 .scroll,.padded { padding:28px 40px }
@@ -146,12 +147,16 @@ td:first-child,th:first-child { width:44px }
 .card-face svg { width:100%; height:100%; display:block }
 .card-face em { position:absolute; right:4px; top:5px; font:12px/1.5 "PingFang SC",sans-serif; border:1px solid #e6ae77; border-radius:4px; background:#832e26; color:#ffdfb0; padding:1px 5px }
 .ritual-start { width:440px; padding:28px }
-.tarot-art { position:absolute; top:124px; right:16px; width:440px; display:flex; justify-content:center }
+.tarot-art { position:absolute; top:124px; right:24px; width:440px; display:flex; justify-content:center }
 .tarot-art>div { width:151px; margin:0 -26px; transform-origin:50% 90%; filter:drop-shadow(0 8px 14px #0008) }
 .tarot-art>div:nth-child(2) { z-index:2 }
-.spread { height:72px; display:flex; align-items:center; padding:0 12px; gap:10px; border-radius:8px; text-align:left; color:var(--muted); background:var(--field); border:1px solid var(--soft) }
+.spread { position:relative; height:72px; display:flex; align-items:center; padding:0 12px; gap:10px; border-radius:8px; text-align:left; color:var(--muted); background:var(--field); border:1px solid var(--soft) }
 .spread small { display:block; margin-top:3px }
 .spread svg { color:var(--gold) }
+.spread-tip { position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%); z-index:3; visibility:hidden; pointer-events:none; width:268px; padding:13px 16px; border-radius:10px; color:var(--ink); line-height:1.65; background:var(--solid); border:1px solid var(--active); box-shadow:0 8px 26px #0004 }
+.spread-tip:after { content:""; position:absolute; left:50%; bottom:-6px; width:11px; height:11px; transform:translateX(-50%) rotate(45deg); border:solid var(--active); border-width:0 1px 1px 0; background:var(--solid) }
+.spread-tip small { margin-top:7px; padding-top:7px; border-top:1px solid var(--edge); color:var(--gold); word-break:keep-all; text-wrap:balance }
+.spread:hover .spread-tip,.spreads:not(:has(.spread:hover)) .spread:focus-visible .spread-tip { visibility:visible }
 .shuffle { width:154px; position:relative; height:266px; margin:49px auto 30px }
 .shuffle>div { position:absolute; inset:0; filter:drop-shadow(1px 3px 3px #0006) }
 .slots,.result-cards { display:flex; align-items:center; justify-content:center; gap:25px; color:var(--bright); margin:22px auto 0 }
@@ -190,6 +195,7 @@ td:first-child,th:first-child { width:44px }
 .scroll>.panel.text-center svg { margin:auto; color:var(--gold) }
 .settings-grid { display:grid; grid-template-columns:1.15fr 1fr; gap:18px }
 .settings-grid label { display:block; margin:13px 0 8px }
+.settings-grid .items-end .secondary { height:39px; padding:0 13px }
 .settings-grid input[type=range] { width:100%; accent-color:var(--gold); margin:12px 0 3px }
 .setting { justify-content:space-between; min-height:43px; border-top:1px solid var(--soft) }
 .danger { color:#ef8d7e }

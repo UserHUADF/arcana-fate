@@ -2,10 +2,10 @@ import { hexagrams } from '../data/iching-hexagrams'
 import { deck, elements, type TarotCard } from '../data/tarot-deck'
 
 export const spreads = [
-  {name:'每日指引', slots:['核心启示']},
-  {name:'圣三角牌阵', slots:['过去','现在','未来']},
-  {name:'二选一决策', slots:['现状','选项A过程','选项A结果','选项B过程','选项B结果']},
-  {name:'维纳斯之爱', slots:['你的状态','对方状态','关系现状','阻碍挑战','未来走向']}
+  {name:'每日指引', slots:['核心启示'], tip:'适合问今天最值得留意什么。用一张牌找出一个行动重点。'},
+  {name:'圣三角牌阵', slots:['过去','现在','未来'], tip:'适合梳理一件事的来龙去脉，看看它为什么走到今天，接下来可能怎样发展。'},
+  {name:'二选一决策', slots:['现状','选项A过程','选项A结果','选项B过程','选项B结果'], tip:'适合在两条路之间做选择。先写明 A 和 B，再比较各自的过程与结果。'},
+  {name:'维纳斯之爱', slots:['你的状态','对方状态','关系现状','阻碍挑战','未来走向'], tip:'适合了解一段感情。对照双方的状态，找出关系中的阻碍和下一步方向。'}
 ]
 
 export function randomBelow(limit: number) {

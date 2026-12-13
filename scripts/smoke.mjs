@@ -14,21 +14,34 @@ const launch = ()=>_electron.launch({
   timeout:20000
 })
 let app = await launch()
-let requests = 0
+const requests = []
+const question = '我这周能不能按时完成项目？'
+let probes = 0
 const key = 'local-fixture-only'
 const server = createServer(async (req,res)=>{
-  if(req.url!=='/v1/chat/completions' || req.headers.authorization!=='Bearer '+key) {
+  if(req.headers.authorization!=='Bearer '+key) {
     res.writeHead(403).end()
     return
   }
+  if(req.method==='GET' && req.url==='/v1/models') {
+    probes++
+    res.writeHead(200,{'Content-Type':'application/json'})
+    res.end(JSON.stringify({data:[{id:'first'},{id:'fixture'},{id:'fixture'}]}))
+    return
+  }
+  if(req.url!=='/v1/chat/completions') { res.writeHead(404).end();return }
   let body=''
   for await(const part of req) body+=part
-  if(!JSON.parse(body).stream || body.includes('离线访客')) { res.writeHead(400).end();return }
-  requests++
+  const {stream,messages,model}=JSON.parse(body)
+  if(!stream || model!=='fixture' || body.includes('离线访客')) { res.writeHead(400).end();return }
+  requests.push(messages)
   res.writeHead(200,{'Content-Type':'text/event-stream'})
   const chunk = content=>'data: '+JSON.stringify({choices:[{delta:{content}}]})+'\n\n'
-  res.write(chunk('流式响应'))
-  setTimeout(()=>res.end(chunk('已验证')+'data: [DONE]\n\n'),250)
+  let parts=['流式响应','已验证']
+  if(messages[1].content.includes(question)) parts=['【无法','判断】请补充项目的具体目标。']
+  if(messages[1].content.includes('六爻起卦')) parts=['【结论】本周能完成项目。','\n结合本卦梳理下一步。']
+  res.write(chunk(parts[0]))
+  setTimeout(()=>res.end(chunk(parts[1])+'data: [DONE]\n\n'),250)
 })
 try {
   const dataDir=await app.evaluate(({app})=>app.getPath('userData'))
@@ -39,8 +52,17 @@ try {
   page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
   page.on('console',m=>{if(m.type()==='error') console.error(m.text())})
   const click = name=>page.getByRole('button',{name,exact:true}).first().click()
+  const checkFooter = async win=>{
+    const footer=win.locator('footer')
+    assert.match(await footer.innerText(),/仅供参考/)
+    const box=await footer.boundingBox()
+    const content=await win.locator('section').boundingBox()
+    assert.ok(content.y+content.height<=box.y+1)
+    assert.ok(Math.abs(box.y+box.height-await win.evaluate(()=>innerHeight))<1)
+  }
   const check = async name=>{
     await page.waitForTimeout(510)
+    await checkFooter(page)
     const dims = await page.evaluate(()=>['#root','header','aside','main','section'].map(selector=>{
       const el = document.querySelector(selector)
       return [el.clientWidth,el.clientHeight,el.scrollWidth,el.scrollHeight]
@@ -52,7 +74,7 @@ try {
     await page.screenshot({path:join(tmp,name+'.png'),scale:'css'})
   }
   console.log(tmp)
-  await page.getByText('开始排盘').waitFor()
+  await page.getByText('开始排盘').waitFor({timeout:25000})
   await check('birth')
   const win=await app.evaluate(({BrowserWindow})=>{
     const w=BrowserWindow.getAllWindows()[0]
@@ -69,12 +91,28 @@ try {
   await click('六爻起卦')
   await click('近期事业如何发展？')
   await check('coins')
+  const coinQuestion='这周能不能完成手头的项目？'
+  await page.getByLabel('所问事项').fill(coinQuestion)
   await click('连续起卦')
   await page.getByText(/本卦 ·/).waitFor({timeout:10000})
   await check('cast')
   await click('塔罗占卜')
   await check('tarot')
-  await page.getByText('二选一决策').click()
+  for(const name of ['每日指引','圣三角牌阵','二选一决策','维纳斯之爱']) {
+    const button=page.getByRole('button',{name,exact:true})
+    await button.hover()
+    const tip=button.getByRole('tooltip')
+    await tip.waitFor()
+    assert.ok((await tip.textContent()).length>18)
+    const box=await tip.boundingBox()
+    assert.ok(box.x>188 && box.y>98 && box.x+box.width<1140)
+    if(name==='二选一决策') await check('spread-tip')
+  }
+  await page.getByLabel('塔罗问题').click()
+  await page.keyboard.press('Tab')
+  await page.getByRole('button',{name:'每日指引'}).getByRole('tooltip').waitFor()
+  await page.getByLabel('塔罗问题').fill(question)
+  await click('二选一决策')
   await click('开始洗牌')
   await click('再次洗牌')
   await click('切牌')
@@ -130,23 +168,71 @@ try {
   server.listen(0,'127.0.0.1')
   await once(server,'listening')
   await page.getByPlaceholder('https://api.openai.com/v1').fill('http://127.0.0.1:'+server.address().port+'/v1')
-  await page.getByPlaceholder('填写服务商提供的模型 ID').fill('fixture')
   await page.locator('input[type=password]').fill(key)
+  await page.getByPlaceholder('填写服务商提供的模型 ID').fill('unlisted')
+  assert.equal(probes,0)
+  await click('探测模型')
+  const models=page.getByRole('combobox',{name:'模型名称'})
+  await models.waitFor()
+  assert.equal(await models.inputValue(),'')
+  assert.ok(await page.getByRole('button',{name:'保存配置'}).isDisabled())
+  assert.deepEqual(await models.locator('option').allTextContents(),['请选择模型','first','fixture'])
+  await models.selectOption('fixture')
+  await check('models')
+  await click('手动填写')
+  assert.equal(await page.getByPlaceholder('填写服务商提供的模型 ID').inputValue(),'fixture')
+  await click('探测模型')
+  await models.waitFor()
+  assert.equal(await models.inputValue(),'fixture')
   await click('测试连接')
   await page.getByText(/连接成功/).waitFor()
   await click('保存配置')
   await page.getByText('配置已保存').waitFor()
+  await click('探测模型')
+  await models.waitFor()
+  assert.equal(probes,3)
+  assert.equal(await models.inputValue(),'fixture')
+  await page.getByPlaceholder('https://api.openai.com/v1').fill('http://127.0.0.1:'+server.address().port+'/different')
+  assert.equal(await models.count(),0)
+  await click('探测模型')
+  await page.getByText(/更换服务地址/).waitFor()
+  assert.equal(probes,3)
   await click('占卜档案')
   await page.getByText('离线访客 · 四柱命盘').click()
   await click('AI 深度解盘')
   await page.getByText('流式响应已验证',{exact:true}).waitFor()
   await check('ai')
-  assert.equal(requests,2)
+  assert.equal(requests.length,2)
+  for(const [system] of requests) assert.doesNotMatch(system.content,/第一句必须/)
+  await click('返回')
+  await page.getByText(question,{exact:true}).click()
+  await click('AI 深度串牌解盘')
+  await page.getByText('本次无法判断',{exact:true}).waitFor()
+  await page.getByText('请补充项目的具体目标。',{exact:true}).waitFor()
+  await check('retry')
+  const [system,user]=requests[2]
+  assert.equal(system.role,'system')
+  assert.match(system.content,/第一句必须.*会不会.*对不对.*能否/)
+  assert.match(system.content,/不套用二选一/)
+  assert.match(system.content,/【无法判断】/)
+  assert.ok(user.content.startsWith('【提问】'+question+'\n【盘面】'))
+  await click('重新抽牌')
+  assert.equal(await page.getByLabel('塔罗问题').inputValue(),question)
+  assert.ok((await page.locator('.spread[aria-pressed=true]').textContent()).includes('二选一决策'))
+  assert.equal(requests.length,3)
+  await click('占卜档案')
+  await page.getByText(coinQuestion,{exact:true}).click()
+  await click('AI 深度解盘')
+  await page.getByText('本周能完成项目。',{exact:true}).waitFor()
+  await page.getByText('结合本卦梳理下一步。',{exact:true}).waitFor()
+  await check('answer')
   const raw=await readFile(join(tmp,'arcana.json'),'utf8')
   assert.ok(!raw.includes(key))
   const disk=JSON.parse(raw)
   assert.ok(disk.history.some(r=>r.favorite))
   assert.ok(disk.history.some(r=>r.ai==='流式响应已验证'))
+  assert.ok(disk.history.some(r=>r.ai?.startsWith('【无法判断】')))
+  assert.equal(disk.provider.model,'fixture')
   assert.equal(disk.prefs.auto,false)
   console.log('encrypted:',!!disk.secret,'saved:',disk.history.length)
   await click('东方命理')
@@ -162,6 +248,7 @@ try {
   app=await launch()
   const reopened=await app.firstWindow()
   reopened.setDefaultTimeout(5500)
+  await reopened.getByText('开始排盘').waitFor({timeout:25000})
   await reopened.getByRole('button',{name:'占卜档案',exact:true}).click()
   assert.equal(await reopened.locator('.archive-row').count(),3)
   await reopened.getByRole('button',{name:'设置',exact:true}).click()
@@ -176,6 +263,14 @@ try {
     return innerWidth===950 && innerHeight===550 && Math.abs(rect.right-950)<1 && Math.abs(rect.bottom-550)<1
   })
   const press=name=>reopened.getByRole('button',{name,exact:true}).first().click()
+  await press('塔罗占卜')
+  await press('切换主题')
+  await checkFooter(reopened)
+  await reopened.getByRole('button',{name:'维纳斯之爱'}).hover()
+  await reopened.getByRole('tooltip').waitFor()
+  const tip=await reopened.getByRole('tooltip').boundingBox()
+  assert.ok(tip.x>156 && tip.x+tip.width<950 && tip.y>82)
+  await reopened.screenshot({path:join(tmp,'small-tip.png'),scale:'css'})
   await press('东方命理')
   await press('农历')
   await reopened.getByLabel('出生年份').selectOption('2023')

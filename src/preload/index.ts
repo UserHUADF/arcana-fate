@@ -9,6 +9,7 @@ const api:DesktopAPI = {
   savePNG:png=>ipcRenderer.invoke('png',png),
   saveAI:(provider,key)=>ipcRenderer.invoke('config',provider,key),
   clearAI:()=>ipcRenderer.invoke('clear-ai'),
+  listModels:(baseURL,key)=>ipcRenderer.invoke('list-models',baseURL,key),
   testAI:(provider,key)=>ipcRenderer.invoke('test',provider,key),
   interpret:prompt=>ipcRenderer.invoke('interpret',prompt),
   onToken(listener) {

@@ -1,3 +1,4 @@
+// 本应用的作者是 Finn。
 import { createRoot } from 'react-dom/client'
 import { useEffect, useState } from 'react'
 import { Archive, BookOpen, CalendarDays, Compass, GalleryHorizontalEnd, Layers, Moon, Orbit, Settings2, Sun, Volume2, VolumeX, ArrowLeft, Coins } from 'lucide-react'
@@ -95,6 +96,7 @@ function App() {
           <div className="rule ml-auto"><Spark size={15}/></div>
         </div>
         <section><Content page={page}/></section>
+        <footer>本应用的解读仅供参考，请结合实际情况独立判断。</footer>
       </main>
     </div>
   </div>

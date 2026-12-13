@@ -1,8 +1,8 @@
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { endpoint, readStream } from '../src/main/ai'
+import { endpoint, listModels, readStream } from '../src/main/ai'
 import { storage } from '../src/main/storage'
 import { defaults } from '../src/shared/api'
 
@@ -28,6 +28,27 @@ it('接口地址只允许 https 或本机 http，识别完整与基础路径',()
     expect(()=>endpoint(s)).toThrow()
   expect(endpoint('http://localhost:8888/v1/')).toBe('http://localhost:8888/v1/chat/completions')
   expect(endpoint('https://service.example/v1/chat/completions')).toBe('https://service.example/v1/chat/completions')
+})
+it('探测模型保留接口前缀，去掉重复和空 ID，允许本地免密',async()=>{
+  const fetcher=vi.spyOn(globalThis,'fetch')
+  try {
+    fetcher.mockResolvedValueOnce(Response.json({data:[{id:'first'},null,{id:' other '},{id:'first'},{id:' '},{}]}))
+    expect(await listModels('https://service.example/proxy/v1/chat/completions/','test-key')).toEqual(['first','other'])
+    expect(fetcher).toHaveBeenCalledWith('https://service.example/proxy/v1/models',expect.objectContaining({
+      redirect:'error',headers:expect.objectContaining({Authorization:'Bearer test-key'})
+    }))
+    fetcher.mockResolvedValueOnce(Response.json({data:[]}))
+    expect(await listModels('http://localhost:7171/v1/','')).toEqual([])
+    const [url,options]=fetcher.mock.calls[1]
+    expect(url).toBe('http://localhost:7171/v1/models')
+    expect(options?.headers).not.toHaveProperty('Authorization')
+    fetcher.mockResolvedValueOnce(new Response('',{status:401}))
+    await expect(listModels('https://service.example/v1','')).rejects.toThrow('401')
+    fetcher.mockResolvedValueOnce(Response.json({error:'invalid'}))
+    await expect(listModels('https://service.example/v1','')).rejects.toThrow('手动填写')
+    await expect(listModels('http://example.org/v1','')).rejects.toThrow('HTTPS')
+    expect(fetcher).toHaveBeenCalledTimes(4)
+  } finally {fetcher.mockRestore()}
 })
 function stream(text:string) {
   return new ReadableStream<Uint8Array>({start(controller) {

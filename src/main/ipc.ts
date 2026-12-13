@@ -2,7 +2,7 @@ import { app, dialog, ipcMain, safeStorage, type BrowserWindow } from 'electron'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { storage } from './storage'
-import { chat, endpoint } from './ai'
+import { chat, endpoint, listModels } from './ai'
 import type { AIStatus, Preferences, Provider, Theme } from '../shared/api'
 import type { Reading } from '../renderer/src/engine/record'
 
@@ -51,13 +51,12 @@ export function register(getWindow:()=>BrowserWindow|null,theme:(theme:Theme)=>v
     await writeFile(filePath,bytes)
     return true
   })
-  async function keyFor(provider:Provider,entered:string) {
-    endpoint(provider.baseURL)
-    if(!provider.model.trim()) throw new Error('请填写模型名称')
+  async function keyFor(baseURL:string,entered:string) {
+    const url=endpoint(baseURL)
     if(entered) return entered
     const {provider:old,secret}=await db.load()
     if(!secret && !sessionKey) return ''
-    if(endpoint(provider.baseURL)!==endpoint(old.baseURL)) throw new Error('更换服务地址时请重新输入密钥，或先清除原配置')
+    if(url!==endpoint(old.baseURL)) throw new Error('更换服务地址时请重新输入密钥，或先清除原配置')
     if(sessionKey) return sessionKey
     try {
       return safeStorage.decryptString(Buffer.from(secret!,'base64'))
@@ -65,9 +64,11 @@ export function register(getWindow:()=>BrowserWindow|null,theme:(theme:Theme)=>v
       throw new Error('系统无法解密原密钥，请重新输入')
     }
   }
+  handle('list-models',async(baseURL:string,entered:string)=>listModels(baseURL,await keyFor(baseURL,entered)))
   handle('config',async({baseURL,model}:Provider,entered:string)=>{
+    if(!model.trim()) throw new Error('请填写模型名称')
     const provider = {baseURL,model}
-    const key = await keyFor(provider,entered)
+    const key = await keyFor(baseURL,entered)
     let secret:string|undefined
     if(key && secure()) {
       try { secret = safeStorage.encryptString(key).toString('base64') }
@@ -84,7 +85,7 @@ export function register(getWindow:()=>BrowserWindow|null,theme:(theme:Theme)=>v
   })
   async function request(provider:Provider,entered:string,prompt:string,test=false) {
     if(active) throw new Error('已有请求在进行')
-    const key = await keyFor(provider,entered)
+    const key = await keyFor(provider.baseURL,entered)
     const controller = new AbortController()
     active = controller
     const signal = AbortSignal.any([controller.signal,AbortSignal.timeout(test?20000:120000)])

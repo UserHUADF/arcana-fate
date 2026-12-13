@@ -19,6 +19,7 @@ export interface DesktopAPI {
   savePNG(png:Uint8Array):Promise<boolean>
   saveAI(provider:Provider, key:string):Promise<AIStatus>
   clearAI():Promise<AIStatus>
+  listModels(baseURL:string,key:string):Promise<string[]>
   testAI(provider:Provider, key:string):Promise<void>
   interpret(prompt:string):Promise<void>
   onToken(listener:(token:string)=>void):()=>void

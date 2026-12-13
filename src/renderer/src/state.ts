@@ -8,16 +8,17 @@ export type Page = typeof pages[number]
 interface State extends Preferences {
   page:Page
   result:Reading | null
+  retry:Reading | null
   history:Reading[]
   ai:AIStatus
   notice:string
 }
 export const useApp = create<State>(() => ({
-  page:'八字排盘', ...defaults, result:null, history:[], notice:'',
+  page:'八字排盘', ...defaults, result:null, retry:null, history:[], notice:'',
   ai:{baseURL:'',model:'',secure:false,hasKey:false}
 }))
 export const update = useApp.setState
-export const go = (page:Page) => update({page, result:null})
+export const go = (page:Page, retry:Reading|null=null) => update({page, result:null, retry})
 
 let timer:number
 export function notify(notice:string) {
@@ -59,7 +60,7 @@ export function save(r:Reading) {
   return replaceHistory(found ? history.map(h=>h.id===r.id?r:h) : [r,...history])
 }
 export function showResult(result:Reading) {
-  update({result})
+  update({result,retry:null})
   play('complete')
   if(useApp.getState().auto) void save(result)
 }

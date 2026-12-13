@@ -38,8 +38,9 @@ export function Tarot() {
   const reverse = useApp(s=>s.reverse)
   const percent = useApp(s=>s.percent)
   const [allow,setAllow] = useState(reverse)
-  const [index,choose] = useState(0)
-  const [question,Q] = useState('')
+  const retry = useApp(s=>s.retry?.kind==='塔罗占卜' ? s.retry : null)
+  const [index,choose] = useState(()=>Math.max(0,spreads.findIndex(s=>s.name===retry?.spread)))
+  const [question,Q] = useState(retry && retry.title!==retry.spread ? retry.title : '')
   const [stage,step] = useState(0)
   const [mix,setMix] = useState({type:'洗牌',id:0})
   const [pile,P] = useState<TarotCard[]>([])
@@ -87,9 +88,12 @@ export function Tarot() {
       <div className="section-heading"><Spark size={24}/><h1>静心提问</h1><span/></div>
       <textarea maxLength={120} aria-label="塔罗问题" placeholder="写下心中的问题，或在心中默念…" value={question} onChange={e=>Q(e.target.value)}/>
       <div className="mt-5 mb-2">选择牌阵</div>
-      <div className="grid grid-cols-2 gap-3">{spreads.map((s,i)=>
-        <button key={s.name} className="spread" aria-pressed={i===index} onClick={()=>choose(i)}>
+      <div className="grid grid-cols-2 gap-3 spreads">{spreads.map((s,i)=>
+        <button key={s.name} className="spread" aria-label={s.name} aria-describedby={'spread-tip-'+i} aria-pressed={i===index} onClick={()=>choose(i)}>
           <Pattern index={i}/><span>{s.name}<small>{s.slots.length} 张</small></span>
+          <span className="spread-tip" id={'spread-tip-'+i} role="tooltip">
+            {s.tip}<small>{s.slots.join(' · ')}</small>
+          </span>
         </button>)}</div>
       <div className="flex items-center justify-between my-5">允许逆位　<small className="mr-auto">概率 {allow ? percent : 0}%</small>
         <Toggle title="允许逆位" value={allow} onChange={setAllow}/></div>
