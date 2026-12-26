@@ -1,0 +1,79 @@
+.coins-page { display: flex; flex-direction: column; gap: clamp(18px, 3.3vh, 32px) }
+.coin-question { display: grid; gap: 12px }
+.quick-questions, .casting-buttons, .casting-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.casting-columns, .hex-result { display: grid; grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr); gap: var(--gap) }
+.casting-columns { flex: 1; max-height: 460px }
+.casting-table, .casting-lines { display: flex; flex-direction: column; justify-content: center; align-items: center }
+.casting-table {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, var(--on), transparent 68%), var(--panel);
+  text-align: center;
+}
+.casting-table::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--soft);
+  outline: 1px dashed var(--edge);
+  outline-offset: 9px;
+  opacity: .45;
+}
+.casting-table h2 { font-size: 19px; color: var(--bright) }
+.coin-tray { display: flex; width: min(89%, 360px); justify-content: space-between; gap: 3%; margin: clamp(23px, 4.5vh, 48px) 0; perspective: 650px }
+.coin-tray svg { width: 30%; filter: drop-shadow(0 7px 5px #040b1038); transform-origin: center }
+.coin-tray.tossing svg { animation: coin-toss .62s ease-in-out both }
+.coin-tray.tossing svg:nth-child(2) { animation-delay: .035s }
+.coin-tray.tossing svg:nth-child(3) { animation-delay: .07s }
+@keyframes coin-toss {
+  0% { transform: translateY(0) rotateX(0deg) }
+  46% { transform: translateY(-30px) rotateX(555deg) rotateZ(-14deg) }
+  80% { transform: translateY(2px) rotateX(1050deg) }
+  88% { transform: translateY(-4px) rotateX(1070deg) }
+  100% { transform: translateY(0) rotateX(1080deg) }
+}
+.casting-buttons { justify-content: center; margin-top: clamp(17px, 3.5vh, 30px) }
+.casting-lines { align-items: stretch }
+.casting-status { margin-bottom: 20px; color: var(--muted) }
+.casting-status h2 { color: var(--ink) }
+.casting-status .link { margin-left: auto }
+.hex-lines { display: flex; flex-direction: column-reverse; justify-content: space-around; gap: 12px; margin: 0 auto; width: min(100%, 420px) }
+.casting-lines .hex-lines { flex: 1; max-height: 282px }
+.hex-lines li { display: grid; grid-template-columns: 38px 1fr 75px; gap: 10px; align-items: center; color: var(--muted); font-size: 13px }
+.hex-lines span:last-child { text-align: center }
+.hex-lines i { height: 10px; border-radius: 2px; border: 1px dashed var(--edge) }
+.hex-lines .yin, .hex-lines .yang { border: none; background: var(--ink); animation: hex-open .25s both }
+.hex-lines .yin { background: linear-gradient(to right, var(--ink) 44%, transparent 44% 56%, var(--ink) 56%) }
+.hex-lines .moving { color: var(--bright); --ink: var(--gold) }
+@keyframes hex-open { from { transform: scaleX(0) } }
+.hex-result { grid-template-columns: 1fr 1fr }
+.hex-result .panel > h2:first-child { margin-bottom: 4px }
+.hex-result .hex-lines { margin: 22px auto; width: min(100%, 360px) }
+.hex-result p + p { margin-top: 10px }
+.hex-result b { color: var(--gold); font-size: 14px }
+.hex-meaning { padding-top: 12px; border-top: 1px solid var(--soft) }
+@media (max-height: 690px) {
+  .coins-page { gap: 15px }
+  .coin-tray { width: min(86%, 300px); margin: 22px 0 }
+  .casting-columns .panel { padding: 17px }
+  .casting-status { margin-bottom: 12px }
+}
+@media (max-height: 555px) {
+  .coins-page { gap: 11px }
+  .coin-question { gap: 8px }
+  .coin-tray { width: min(86%, 250px); margin: 16px 0 }
+  .casting-buttons { margin-top: 14px }
+}
+@container workspace (max-width: 740px) {
+  .quick-questions .chip, .casting-buttons button { padding-inline: 10px }
+  .casting-columns { grid-template-columns: 1.15fr 1fr }
+  .casting-columns .panel { padding: 16px }
+}
+@container workspace (max-width: 610px) {
+  .casting-columns, .hex-result { grid-template-columns: 1fr; max-height: none }
+}

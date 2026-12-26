@@ -1,5 +1,7 @@
 name: Desktop
-on: [workflow_dispatch, push]
+on: [workflow_dispatch, push, pull_request]
+permissions:
+  contents: read
 jobs:
   build:
     strategy:
@@ -23,6 +25,12 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - if: runner.os == 'Windows'
         run: pnpm build:win --publish never
+      - name: Test packaged Windows application
+        if: runner.os == 'Windows'
+        run: node scripts/smoke.mjs "dist/win-unpacked/星宿秘境.exe"
+      - name: Check layouts, keyboard navigation and all spreads
+        if: runner.os == 'Windows'
+        run: node scripts/layout.mjs "dist/win-unpacked/星宿秘境.exe"
       - uses: actions/upload-artifact@v4
         with:
           name: Arcana-Fate-${{ runner.os }}

@@ -1,0 +1,43 @@
+.chart-subtitle { font-size: 14px }
+.chart-overview, .chart-notes { display: grid; gap: var(--gap) }
+.chart-overview { grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr) }
+.pillars table { width: 100%; text-align: center; table-layout: fixed; font-size: 14px }
+.pillars tr, .pillars thead { border-bottom: 1px solid var(--soft) }
+.pillars tr:last-child { border-bottom: none }
+.pillars th, .pillars td { font-weight: 400; padding: 7px 0; vertical-align: middle; font-variant-numeric: tabular-nums }
+.pillars th { color: var(--muted) }
+.pillars th:first-child { width: 46px }
+.pillars td:nth-child(4), .pillars th:nth-child(4) { background: var(--on) }
+.pillars th:nth-child(4) { color: var(--bright); border-radius: 8px 8px 0 0 }
+.pillars tr:last-child td:nth-child(4) { border-radius: 0 0 8px 8px }
+.pillar-symbol { font: 600 27px/1.15 var(--serif) }
+.pillar-symbol, .element-row b { color: var(--phase-ink, var(--phase)) }
+.element-list { display: grid; gap: 11px }
+.element-row {
+  display: grid;
+  grid-template-columns: 18px 1fr 32px 45px;
+  align-items: center;
+  gap: 9px;
+  text-align: right;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.element-row b { font: 600 17px var(--serif) }
+.element-row div, .element-row i { background: var(--soft); height: 7px; border-radius: 4px }
+.element-row i { display: block; background: var(--phase-ink, var(--phase)); animation: grow .4s both; transform-origin: left }
+@keyframes grow { from { transform: scaleX(0) } }
+.element-master { color: var(--bright); margin: 20px 0 8px; padding-top: 15px; border-top: 1px solid var(--soft); font-size: 14px }
+.luck-heading { display: flex; align-items: baseline; gap: 15px; flex-wrap: wrap }
+.luck-list { display: grid; grid-template-columns: repeat(8, 1fr); margin-top: 16px; gap: 4px }
+.luck-list li { text-align: center; padding: 8px 0 }
+.luck-list .current { background: var(--on); border-radius: 9px; color: var(--bright) }
+.luck-list strong { display: block; font: 600 22px/1.5 var(--serif); margin: 5px 0 }
+.chart-notes { grid-template-columns: 1fr 1fr }
+@container workspace (max-width: 890px) {
+  .chart-overview { grid-template-columns: 1fr }
+  .luck-list { grid-template-columns: repeat(4, 1fr) }
+}
+@container workspace (max-width: 620px) {
+  .chart-notes { grid-template-columns: 1fr }
+  .pillars table { font-size: 13px }
+}

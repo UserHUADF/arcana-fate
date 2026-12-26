@@ -1,0 +1,461 @@
+{
+  "prefs": {
+    "theme": "night",
+    "sound": true,
+    "reverse": true,
+    "percent": 30,
+    "auto": true
+  },
+  "history": [
+    {
+      "id": "9876ff06-13de-4c3d-a8d0-378f4b1091be",
+      "time": 1798254034620,
+      "title": "我这周能不能按时完成项目？",
+      "favorite": false,
+      "kind": "塔罗占卜",
+      "spread": "二选一决策",
+      "cards": [
+        {
+          "card": {
+            "id": "wands-06",
+            "code": "W06",
+            "number": 6,
+            "suit": "权杖",
+            "arcana": "minor",
+            "nameZh": "权杖六",
+            "nameEn": "Six of Wands",
+            "element": "火",
+            "keywordsUpright": [
+              "胜利",
+              "认可"
+            ],
+            "keywordsReversed": [
+              "虚荣",
+              "失宠"
+            ],
+            "meaningUpright": "一段努力得到公开承认，记得把功劳归给所有参与者。",
+            "meaningReversed": "过度在意掌声，让你开始怀疑自身的价值。",
+            "love": "让对方知道你看见了付出。",
+            "career": "整理成果争取合理认可。",
+            "wealth": "确认奖励如何兑现。",
+            "advice": "留下可核实的成绩记录。"
+          },
+          "slot": "现状",
+          "reversed": false
+        },
+        {
+          "card": {
+            "id": "pentacles-05",
+            "code": "P05",
+            "number": 5,
+            "suit": "星币",
+            "arcana": "minor",
+            "nameZh": "星币五",
+            "nameEn": "Five of Pentacles",
+            "element": "土",
+            "keywordsUpright": [
+              "匮乏",
+              "孤立"
+            ],
+            "keywordsReversed": [
+              "转暖",
+              "援助"
+            ],
+            "meaningUpright": "资源紧张时容易独自承担，附近可能有你尚未开口询问的支持。",
+            "meaningReversed": "帮助逐渐可见，恢复稳定需要从基本需求开始。",
+            "love": "说明自己正在经历的难处。",
+            "career": "了解团队已有的支持渠道。",
+            "wealth": "优先列出必要生活开支。",
+            "advice": "向可靠的人提出一个具体请求。"
+          },
+          "slot": "选项A过程",
+          "reversed": false
+        },
+        {
+          "card": {
+            "id": "wands-02",
+            "code": "W02",
+            "number": 2,
+            "suit": "权杖",
+            "arcana": "minor",
+            "nameZh": "权杖二",
+            "nameEn": "Two of Wands",
+            "element": "火",
+            "keywordsUpright": [
+              "远景",
+              "筹划"
+            ],
+            "keywordsReversed": [
+              "局限",
+              "怯步"
+            ],
+            "meaningUpright": "手里的基础足以支持远眺，比较留守与外拓的代价。",
+            "meaningReversed": "对熟悉环境的依赖限制了可见的选项。",
+            "love": "讨论两个人未来的生活地点。",
+            "career": "画出两条发展路线。",
+            "wealth": "比较方案的长期成本。",
+            "advice": "给犹豫设置期限。"
+          },
+          "slot": "选项A结果",
+          "reversed": true
+        },
+        {
+          "card": {
+            "id": "cups-07",
+            "code": "C07",
+            "number": 7,
+            "suit": "圣杯",
+            "arcana": "minor",
+            "nameZh": "圣杯七",
+            "nameEn": "Seven of Cups",
+            "element": "水",
+            "keywordsUpright": [
+              "幻想",
+              "多选"
+            ],
+            "keywordsReversed": [
+              "聚焦",
+              "幻灭"
+            ],
+            "meaningUpright": "眼前每个选项都很诱人，想象中的奖励仍需现实条件支撑。",
+            "meaningReversed": "诱人的表象逐渐散去，取舍变得具体而清晰。",
+            "love": "了解真实的人。",
+            "career": "把机会按可行性排序。",
+            "wealth": "查证宣传中省略的条件。",
+            "advice": "用一条硬条件筛选选项。"
+          },
+          "slot": "选项B过程",
+          "reversed": true
+        },
+        {
+          "card": {
+            "id": "wands-03",
+            "code": "W03",
+            "number": 3,
+            "suit": "权杖",
+            "arcana": "minor",
+            "nameZh": "权杖三",
+            "nameEn": "Three of Wands",
+            "element": "火",
+            "keywordsUpright": [
+              "拓展",
+              "远行"
+            ],
+            "keywordsReversed": [
+              "受阻",
+              "落差"
+            ],
+            "meaningUpright": "先前的行动已送出信号，观察远方的回音并准备接应。",
+            "meaningReversed": "外部条件变化，等来的回应和预期有距离。",
+            "love": "探索异地相处的节奏。",
+            "career": "尝试新的合作渠道。",
+            "wealth": "核对跨区域费用。",
+            "advice": "为迟到的消息留出缓冲。"
+          },
+          "slot": "选项B结果",
+          "reversed": false
+        }
+      ],
+      "summary": "从现状的「胜利」出发，A 路线从选项A过程的「匮乏」走向选项A结果的「局限」，B 路线从选项B过程的「聚焦」走向选项B结果的「拓展」。火 3、水 1、土 1，用行动检验意愿。正位 3 张，逆位 2 张。把逆位所指的卡点纳入计划。"
+    },
+    {
+      "id": "8584d034-77c3-4280-a3a6-9cd515ad3c6e",
+      "time": 1798254021804,
+      "title": "这周能不能完成手头的项目？",
+      "favorite": false,
+      "kind": "六爻起卦",
+      "tosses": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          3,
+          3,
+          2
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          3
+        ]
+      ],
+      "data": {
+        "lines": [
+          {
+            "value": 6,
+            "label": "老阴",
+            "moving": true,
+            "yang": false,
+            "changed": true
+          },
+          {
+            "value": 6,
+            "label": "老阴",
+            "moving": true,
+            "yang": false,
+            "changed": true
+          },
+          {
+            "value": 7,
+            "label": "少阳",
+            "moving": false,
+            "yang": true,
+            "changed": true
+          },
+          {
+            "value": 8,
+            "label": "少阴",
+            "moving": false,
+            "yang": false,
+            "changed": false
+          },
+          {
+            "value": 7,
+            "label": "少阳",
+            "moving": false,
+            "yang": true,
+            "changed": true
+          },
+          {
+            "value": 8,
+            "label": "少阴",
+            "moving": false,
+            "yang": false,
+            "changed": false
+          }
+        ],
+        "original": {
+          "name": "水山蹇",
+          "upper": "坎",
+          "lower": "艮",
+          "code": "001010",
+          "judgment": "利西南，不利东北。利见大人，贞吉。",
+          "image": "山上有水，蹇。君子以反身修德。",
+          "meaning": "前路受阻，回头检查自己的准备，寻求熟悉路径的人帮助。",
+          "fortune": "难中有助"
+        },
+        "changed": {
+          "name": "水天需",
+          "upper": "坎",
+          "lower": "乾",
+          "code": "111010",
+          "judgment": "有孚，光亨，贞吉，利涉大川。",
+          "image": "云上于天，需。君子以饮食宴乐。",
+          "meaning": "条件仍在聚集，安心准备，等通道打开再出发。",
+          "fortune": "待时吉"
+        }
+      }
+    },
+    {
+      "id": "3d7cd2f9-a839-4ba0-84a6-711f99857d35",
+      "time": 1798254013917,
+      "title": "离线访客 · 四柱命盘",
+      "favorite": false,
+      "kind": "八字排盘",
+      "birth": {
+        "name": "离线访客",
+        "year": 1995,
+        "month": 1,
+        "day": 1,
+        "hour": 12,
+        "minute": 0,
+        "gender": "男",
+        "lunar": false
+      },
+      "data": {
+        "pillars": [
+          {
+            "label": "年柱",
+            "text": "甲戌",
+            "wx": "木土",
+            "hidden": [
+              "戊",
+              "辛",
+              "丁"
+            ],
+            "god": "食神",
+            "minor": [
+              "七杀",
+              "正印",
+              "正财"
+            ],
+            "sound": "山头火"
+          },
+          {
+            "label": "月柱",
+            "text": "丙子",
+            "wx": "火水",
+            "hidden": [
+              "癸"
+            ],
+            "god": "偏财",
+            "minor": [
+              "劫财"
+            ],
+            "sound": "涧下水"
+          },
+          {
+            "label": "日柱",
+            "text": "壬辰",
+            "wx": "水土",
+            "hidden": [
+              "戊",
+              "乙",
+              "癸"
+            ],
+            "god": "日主",
+            "minor": [
+              "七杀",
+              "伤官",
+              "劫财"
+            ],
+            "sound": "长流水"
+          },
+          {
+            "label": "时柱",
+            "text": "丙午",
+            "wx": "火火",
+            "hidden": [
+              "丁",
+              "己"
+            ],
+            "god": "偏财",
+            "minor": [
+              "正财",
+              "正官"
+            ],
+            "sound": "天河水"
+          }
+        ],
+        "distribution": [
+          {
+            "element": "木",
+            "count": 1,
+            "percent": 12.5
+          },
+          {
+            "element": "火",
+            "count": 3,
+            "percent": 37.5
+          },
+          {
+            "element": "土",
+            "count": 2,
+            "percent": 25
+          },
+          {
+            "element": "金",
+            "count": 0,
+            "percent": 0
+          },
+          {
+            "element": "水",
+            "count": 2,
+            "percent": 25
+          }
+        ],
+        "master": "水",
+        "strength": "偏弱",
+        "useful": [
+          "金",
+          "水"
+        ],
+        "support": 3,
+        "luck": [
+          {
+            "age": 2,
+            "text": "丁丑",
+            "from": 1996,
+            "to": 2005
+          },
+          {
+            "age": 12,
+            "text": "戊寅",
+            "from": 2006,
+            "to": 2015
+          },
+          {
+            "age": 22,
+            "text": "己卯",
+            "from": 2016,
+            "to": 2025
+          },
+          {
+            "age": 32,
+            "text": "庚辰",
+            "from": 2026,
+            "to": 2035
+          },
+          {
+            "age": 42,
+            "text": "辛巳",
+            "from": 2036,
+            "to": 2045
+          },
+          {
+            "age": 52,
+            "text": "壬午",
+            "from": 2046,
+            "to": 2055
+          },
+          {
+            "age": 62,
+            "text": "癸未",
+            "from": 2056,
+            "to": 2065
+          },
+          {
+            "age": 72,
+            "text": "甲申",
+            "from": 2066,
+            "to": 2075
+          }
+        ],
+        "solar": "1995-01-01 12:00",
+        "lunar": "一九九四年腊月初一",
+        "animal": "狗",
+        "sign": "摩羯座",
+        "start": "1岁6个月20天起运 · 1996-07-21 · 顺行",
+        "notes": [
+          [
+            "性格特质",
+            "壬水日主，善于观察和转变视角，容易捕捉细微变化。信息太多时要为决定设期限。"
+          ],
+          [
+            "事业财运",
+            "适合研究与信息整合，及时把观察转成可交付成果，梳理收支节奏。可借金的意象，侧重取舍与精进。"
+          ],
+          [
+            "感情婚姻",
+            "理解力强，重要的期待仍需当面确认，减少反复揣测。"
+          ],
+          [
+            "流年提示",
+            "丙午年天干属火，主题为展示与交流。兼顾取舍与精进，避免节奏过于单一。"
+          ]
+        ]
+      }
+    }
+  ],
+  "provider": {
+    "baseURL": "",
+    "model": ""
+  }
+}

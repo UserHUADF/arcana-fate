@@ -1,0 +1,58 @@
+.card-face {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 160/272;
+  font-family: var(--serif);
+  color: #f5dd9c;
+}
+.card-face svg { display: block; width: 100%; height: 100% }
+.card-face em {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font: 12px/1.5 "PingFang SC", "Microsoft YaHei", sans-serif;
+  border: 1px solid #e6ae77;
+  background: #832e26;
+  color: #ffdfb0;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.tarot-meaning { min-width: 0; user-select: text }
+.tarot-meaning h2 { margin-top: 5px; margin-bottom: 9px }
+.tarot-meaning p { margin-top: 7px }
+.tarot-meaning dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  border-top: 1px solid var(--soft);
+  padding-top: 17px;
+  margin-top: 15px;
+}
+.tarot-meaning dt { color: var(--gold); margin-bottom: 4px; font-size: 13px; letter-spacing: .08em }
+.tarot-meaning dd { font-size: 14px; line-height: 1.7; overflow-wrap: anywhere }
+.tarot-summary h2 { margin-bottom: 12px }
+.result-cards {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(12px, 2.8cqw, 36px);
+  padding: 9px 0;
+}
+.result-cards button {
+  display: grid;
+  gap: 9px;
+  width: min(14cqw, 127px);
+  color: var(--muted);
+  border-radius: 8px;
+}
+.result-cards .card-face { transition: transform .2s, box-shadow .2s; border-radius: 6% }
+.result-cards button:hover .card-face { transform: translateY(-4px) }
+.result-cards button[aria-pressed=true] { color: var(--bright) }
+.result-cards button[aria-pressed=true] .card-face {
+  box-shadow: 0 0 0 3px var(--base), 0 0 0 4px var(--gold), 0 8px 24px var(--on);
+}
+@container workspace (max-width: 620px) {
+  .tarot-meaning dl { grid-template-columns: 1fr }
+  .result-cards { gap: 6px }
+  .result-cards button { font-size: 12px }
+}

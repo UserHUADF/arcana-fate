@@ -1,4 +1,19 @@
-export function fitWindow({ width, height }: {width: number, height: number}) {
-  const scale = Math.min(width / 1140, height / 660, 1)
-  return { width: Math.floor(1140 * scale), height: Math.floor(660 * scale) }
+interface Size { width: number, height: number }
+
+export const titleBarHeight = 44
+
+// Window dimensions are in device-independent pixels. Fit each axis separately.
+// The content reflows inside the window, even on short or portrait displays.
+export function fitWindow({ width, height }: Size): Size {
+  return {
+    width: Math.min(Math.floor(width), 1280),
+    height: Math.min(Math.floor(height), 820)
+  }
+}
+
+export function minimumSize(workArea: Size) {
+  return {
+    minWidth: Math.min(workArea.width, 760),
+    minHeight: Math.min(workArea.height, 520)
+  }
 }

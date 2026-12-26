@@ -1,11 +1,11 @@
 import { expect, it, describe } from 'vitest'
-import { deck, suits } from '../src/renderer/src/data/tarot-deck'
-import { hexagrams } from '../src/renderer/src/data/iching-hexagrams'
-import { cast, cut, draw, line, shuffle, spreads, type Toss } from '../src/renderer/src/engine/oracle'
-import { chart, almanac, months, type Birth } from '../src/renderer/src/engine/calendar'
-import { fitWindow } from '../src/shared/layout'
-import { coinRecord, tarotRecord, birthRecord, parseAnswer } from '../src/renderer/src/engine/record'
-import { promptFor } from '../src/renderer/src/engine/memento'
+import { deck, suits } from '../src/domain/data/tarot-deck'
+import { hexagrams } from '../src/domain/data/iching-hexagrams'
+import { cast, cut, draw, line, shuffle, spreads, type Toss } from '../src/domain/oracle'
+import { chart, almanac, months, type Birth } from '../src/domain/calendar'
+import { fitWindow, minimumSize } from '../src/shared/layout'
+import { coinRecord, tarotRecord, birthRecord, parseAnswer } from '../src/domain/record'
+import { promptFor } from '../src/domain/reading'
 
 describe('离线数据', () => {
   it('78 张牌身份与释义完整', () => {
@@ -95,7 +95,9 @@ it('校验月份与节日', () => {
   expect(months(2023,true)).toContain(-2)
   expect(almanac(new Date(2024,1,10)).lunar).toContain('正月初一')
 })
-it('按工作区等比缩小且不放大', () => {
-  expect(fitWindow({width:1280,height:672})).toEqual({width:1140,height:660})
-  expect(fitWindow({width:1000,height:550})).toEqual({width:950,height:550})
+it('窗口宽高分别适配工作区，最小尺寸不会超过小屏幕', () => {
+  expect(fitWindow({width:1280,height:672})).toEqual({width:1280,height:672})
+  expect(fitWindow({width:1000,height:550})).toEqual({width:1000,height:550})
+  expect(fitWindow({width:2560,height:1440})).toEqual({width:1280,height:820})
+  expect(minimumSize({width:640,height:480})).toEqual({minWidth:640,minHeight:480})
 })

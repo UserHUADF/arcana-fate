@@ -1,0 +1,98 @@
+button, input, select, textarea { font: inherit; color: inherit; -webkit-app-region: no-drag }
+button {
+  transition: background-color .16s, border-color .16s, color .16s, box-shadow .16s, transform .16s;
+  cursor: pointer;
+}
+button:focus-visible, [tabindex]:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+button:disabled, input:disabled, textarea:disabled, select:disabled { opacity: .52; cursor: default }
+button:disabled[aria-checked] { opacity: .65 }
+.icon, .link, .primary, .secondary, .chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.link { color: var(--gold); font-size: 13px; gap: 5px }
+.link .lucide, .chip .lucide { width: 15px; height: 15px }
+.link:hover:enabled { color: var(--bright); text-decoration: underline; text-underline-offset: 4px }
+.icon:hover:enabled { background: var(--on); color: var(--bright) }
+.primary, .secondary, .chip {
+  min-height: var(--control);
+  border-radius: 9px;
+  border: 1px solid var(--edge);
+  padding: 0 21px;
+  font-size: 14px;
+  letter-spacing: .02em;
+}
+.primary { font-weight: 600; background: var(--gold); color: var(--btn); border-color: transparent }
+.primary:hover:enabled { background: var(--bright); box-shadow: 0 4px 14px var(--on); transform: translateY(-1px) }
+.primary:active:enabled { transform: none; filter: brightness(.95) }
+.secondary { background: var(--field) }
+.chip { min-height: 34px; padding-inline: 13px; font-size: 13px; color: var(--muted) }
+.chip.danger, .icon.danger { color: var(--danger) }
+:is(.secondary, .chip):hover:enabled, .chip[aria-pressed=true] {
+  background: var(--on);
+  border-color: var(--active);
+  color: var(--bright);
+}
+.chip.danger:hover:enabled, .icon.danger:hover:enabled { color: var(--danger); border-color: currentColor }
+.wide { width: 100%; min-height: calc(var(--control) + 5px); font-size: 16px; letter-spacing: .12em }
+input:not([type=range]), select, textarea, .seg {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  height: var(--control);
+  color: var(--ink);
+  background-color: var(--field);
+  padding: 0 13px;
+  font-size: 14px;
+  transition: border-color .16s;
+}
+input:not([type=range]):enabled:hover, select:enabled:hover, textarea:enabled:hover { border-color: var(--active) }
+input::placeholder, textarea::placeholder { color: var(--faint); opacity: 1 }
+select {
+  appearance: none;
+  padding-right: 29px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) center, calc(100% - 11px) center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+option { background-color: var(--solid); font: 14px "Microsoft YaHei", sans-serif }
+textarea { display: block; min-height: 82px; resize: vertical; line-height: 1.7; padding: 11px 13px }
+input[type=range] { accent-color: var(--gold); cursor: pointer }
+.seg { gap: 3px; padding: 3px }
+.seg button { color: var(--muted); border-radius: 6px; border: 1px solid transparent; flex: 1 }
+.seg button[aria-pressed="true"] { background: var(--on); color: var(--bright); border-color: var(--active) }
+.seg button:not([aria-pressed=true]):hover { color: var(--ink) }
+.switch { padding: 3px; width: 40px; height: 23px; background: var(--edge); border-radius: 20px; flex-shrink: 0 }
+.switch span { display: block; width: 17px; height: 17px; border-radius: 50%; background: var(--muted); transition: transform .18s }
+.switch[aria-checked="true"] { background: var(--gold) }
+.switch[aria-checked="true"] span { background: var(--base); transform: translateX(17px) }
+.search { position: relative; display: flex; align-items: center; color: var(--muted); min-width: 0 }
+.search input:not([type=range]) { padding-inline-start: 38px; height: 38px }
+.search > .lucide { position: absolute; left: 13px; width: 16px; height: 16px }
+.confirm-dialog {
+  color: var(--ink);
+  margin: auto;
+  width: min(428px, 90vw);
+  box-shadow: var(--shadow);
+}
+.confirm-dialog::backdrop { background: #060b14a3; backdrop-filter: blur(4px) }
+.confirm-dialog p { margin: 12px 0 22px; color: var(--muted); max-height: 40vh; overflow-y: auto }
+.confirm-dialog > div { display: flex; justify-content: flex-end; gap: 12px }
+.confirm-dialog .chip { min-height: var(--control); padding-inline: 20px; font-size: 14px }

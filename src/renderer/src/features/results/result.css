@@ -1,0 +1,25 @@
+.reading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  user-select: text;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.reading h1 { font-size: clamp(23px, 2.25vw, 32px); letter-spacing: .04em }
+.reading .panel > h2:first-child { margin-bottom: 15px }
+.result-heading, .answer-toggle, .result-actions, .retry-reading, .result-message { display: flex; align-items: center; gap: 10px }
+.result-heading { justify-content: space-between; margin-bottom: -5px }
+.result-heading time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums }
+.result-actions, .retry-reading { flex-wrap: wrap }
+.result-actions .chip { color: var(--ink) }
+.result-actions .chip:last-child { margin-left: auto; color: var(--bright); border-color: var(--active); background: var(--on) }
+.result-message { flex-wrap: wrap; color: var(--muted); font-size: 14px }
+.answer.panel { background: var(--on); border-color: var(--active) }
+.answer .conclusion { font-weight: 600; font-size: 17px; margin-top: 12px }
+.answer-toggle { width: 100%; color: var(--bright) }
+.answer-toggle h2 { font-size: 19px }
+.answer-toggle .lucide:last-child { margin-left: auto; transition: transform .2s }
+.answer-toggle[aria-expanded=true] .lucide:last-child { transform: rotate(180deg) }
+.answer-text p { white-space: pre-wrap; margin-top: 10px }
+.retry-reading { margin-top: 15px }

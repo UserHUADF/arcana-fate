@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { suits, type TarotCard } from '../data/tarot-deck'
+import { suits, type TarotCard } from '../../../domain/data/tarot-deck'
 
 const roman = ['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI']
 // 每个符号都以局部中心为原点，依次对应愚者到世界。

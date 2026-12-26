@@ -1,0 +1,57 @@
+.almanac-page { display: flex; flex-direction: column; gap: var(--gap) }
+.date-picker, .almanac-summary, .almanac-advice > div, .almanac-directions, .almanac-directions span { display: flex; align-items: center }
+.date-picker { gap: 5px }
+.date-picker .chip { margin-left: 8px }
+.date-picker input[type=date] { width: 160px; height: 36px; padding-inline: 10px; cursor: pointer }
+.almanac-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px }
+.almanac-week button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding: 10px 5px;
+  background: var(--panel);
+  border: 1px solid var(--soft);
+  border-radius: 10px;
+  gap: 4px;
+}
+.almanac-week span { font: 26px/1.15 Georgia, serif }
+.almanac-week button:hover:enabled { border-color: var(--edge) }
+.almanac-week button[aria-pressed=true] { color: var(--bright); background: var(--on); border-color: var(--active) }
+.almanac-week button[aria-pressed=true] small { color: var(--bright) }
+.almanac-summary, .almanac-lists, .almanac-directions, .almanac-advice { user-select: text }
+.almanac-summary { justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-block: 3px }
+.almanac-summary > div:last-child { text-align: right }
+.almanac-summary h2 { color: var(--bright); margin-bottom: 5px }
+.almanac-summary p { color: var(--muted) }
+.almanac-lists { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap) }
+.almanac-lists .panel { display: flex; align-items: flex-start; gap: 18px; min-height: 110px }
+.almanac-lists strong {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  color: var(--phase-ink, var(--phase));
+  width: 40px;
+  height: 40px;
+  font: 600 23px var(--serif);
+  flex: none;
+}
+.almanac-lists p { line-height: 2.1; font-size: 15px }
+.almanac-lists p span { display: inline-block; margin-right: 1em }
+.almanac-directions { gap: 15px; justify-content: space-evenly; margin-block: 8px; flex-wrap: wrap }
+.almanac-directions span { gap: 10px; color: var(--muted) }
+.almanac-directions b { color: var(--ink); font-size: 15px; font-weight: 500 }
+.almanac-directions svg { color: var(--gold) }
+.almanac-advice > div { justify-content: space-between; gap: 15px; flex-wrap: wrap; margin-bottom: 10px }
+.almanac-advice p { font-size: 15px }
+@media (max-height: 700px) {
+  .almanac-page { gap: 14px }
+  .almanac-week button { padding-block: 7px; gap: 2px }
+  .almanac-page .panel { padding: 16px 18px }
+  .almanac-lists .panel { min-height: 90px }
+  .almanac-directions { margin-block: 3px }
+}
+@container workspace (max-width: 650px) {
+  .almanac-lists { grid-template-columns: 1fr }
+  .almanac-week { gap: 5px }
+}
