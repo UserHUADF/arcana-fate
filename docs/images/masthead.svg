@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-220 -36 440 72" width="440" height="72" fill="none">
+  <title>星宿秘境</title>
+  <style>
+    svg { color: #9b4727 }
+    @media (prefers-color-scheme: dark) { svg { color: #e2bb75 } }
+  </style>
+  <defs>
+    <g id="orbit" stroke="currentColor">
+      <path d="M36 0H93 M107 0H172 M183 0H208" opacity=".46"/>
+      <path d="M41 -4H65 M41 4H65" opacity=".25"/>
+      <path fill="currentColor" stroke="none" d="M100 -6 101.6 -1.6 106 0 101.6 1.6 100 6 98.4 1.6 94 0 98.4 -1.6Z"/>
+      <circle cx="177.5" r="2.3"/>
+      <circle cx="214" r="1.1" fill="currentColor"/>
+    </g>
+  </defs>
+  <use href="#orbit"/>
+  <use href="#orbit" transform="scale(-1 1)"/>
+  <!-- Same crescent and orbital star as the desktop sidebar. -->
+  <g stroke="currentColor" stroke-width="1.1" transform="scale(1.24)">
+    <circle r="18.5" stroke-dasharray=".9 2.1"/>
+    <path fill="currentColor" stroke="none" d="M-4-15A16 16 0 1 0 13 9A16 16 0 0 1-4-15"/>
+    <ellipse rx="25" ry="7.5" transform="rotate(-32)"/>
+    <g transform="translate(5 -5)" fill="currentColor" stroke="none">
+      <path d="M0-14 1.8-2 11 0 1.8 2 0 14-1.8 2-11 0-1.8-2Z"/>
+      <path d="M-6-6 0-2 6-6 2 0 6 6 0 2-6 6-2 0Z"/>
+    </g>
+    <path d="M-17-21v8m-4-4h8M17 11v8m-4-4h8"/>
+    <circle cx="18" cy="-19" r="1" fill="currentColor"/>
+  </g>
+</svg>
